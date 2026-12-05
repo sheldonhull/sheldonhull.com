@@ -1,12 +1,12 @@
 {
   "name": "astro-site",
-  "type": "module",
   "version": "0.0.1",
+  "type": "module",
   "scripts": {
-    "dev": "astro dev --open",
+    "astro": "astro",
     "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
+    "dev": "astro dev --open",
+    "preview": "astro preview"
   },
   "dependencies": {
     "@astro-community/astro-embed-youtube": "^0.5.9",
@@ -27,10 +27,6 @@
     "@iconify-json/fa6-solid": "^1.2.4",
     "shadcn-ui": "^0.9.5",
     "vite": "^6.0.0"
-  },
-  "volta": {
-    "node": "22.14.0",
-    "yarn": "4.11.0"
   },
   "packageManager": "yarn@4.11.0"
 }

@@ -2,11 +2,15 @@
 "aqua:miniscruff/changie" = "1.22.1"
 "aqua:direnv/direnv" = "2.37.1"
 "aqua:charmbracelet/glow" = "2.1.1"
-"aqua:go-task/task" = "3.45.4"
 "aqua:BurntSushi/ripgrep" = "15.1.0"
-"aqua:volta-cli/volta" = "2.0.2"
-"aqua:j178/prek" = "0.3.1"
-hk = "latest"
+hk = "2.15.0"
+node = "22.14.0"
+"packslip:github.com/aubepkg/aube" = "2.11.3"
+"aqua:rvben/rumdl" = "0.3.8"
+"aqua:errata-ai/vale" = "3.24.0"
+"aqua:owenlamont/ryl" = "0.24.0"
+"npm:prettier" = "3.9.6"
+"npm:sort-package-json" = "4.0.0"
 pkl = "latest"
 python = "3"
 "aqua:koalaman/shellcheck" = "latest"
@@ -15,7 +19,46 @@ python = "3"
 "aqua:google/yamlfmt" = "latest"
 "aqua:crate-ci/typos" = "latest"
 "aqua:editorconfig-checker/editorconfig-checker" = "latest"
-"pipx:yamllint" = "latest"
-bun = "latest"
 "aqua:trufflesecurity/trufflehog" = "latest"
 uv = "latest"
+
+[tasks.init]
+description = "Install project dependencies and Git hooks"
+run = [
+  "mise exec -- node .yarn/releases/yarn-4.11.0.cjs install --immutable",
+  "mise exec -- hk install --mise",
+]
+
+[tasks.serve]
+description = "Start Astro development server"
+run = "mise exec -- aube run --no-install dev"
+
+[tasks.build]
+description = "Build Astro site for production"
+run = "mise exec -- aube run --no-install build"
+
+[tasks.preview]
+description = "Preview Astro production build"
+run = "mise exec -- aube run --no-install preview"
+
+[tasks.fmt]
+description = "Auto-fix formatting and linting issues"
+run = "mise exec -- hk run fix"
+
+[tasks.check]
+description = "Run linters without fixing"
+run = "mise exec -- hk run check"
+
+[tasks.echo-debug]
+description = "Show Git and runtime information"
+run = [
+  "git status --porcelain",
+  "git rev-parse HEAD",
+  "git rev-parse --short HEAD",
+  "mise exec -- node --version",
+  "mise exec -- aube --version",
+]
+
+[tasks.vars]
+description = "Show date and Git revision"
+run = '''mise exec -- node -e "console.log('TODAY_UTC:', new Date().toISOString(), '\nGIT_COMMIT:', require('child_process').execFileSync('git', ['rev-parse', '--short', 'HEAD'], {encoding: 'utf8'}).trim())"'''

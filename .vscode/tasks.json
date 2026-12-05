@@ -4,7 +4,7 @@
     {
       "label": "build",
       "type": "shell",
-      "command": "task build",
+      "command": "mise run build",
       "problemMatcher": "$msCompile",
       "presentation": {
         "echo": false,
@@ -15,7 +15,7 @@
     {
       "label": "echo-debug",
       "type": "shell",
-      "command": "task echo-debug",
+      "command": "mise run echo-debug",
       "problemMatcher": "$msCompile",
       "presentation": {
         "echo": false,
@@ -26,7 +26,7 @@
     {
       "label": "init",
       "type": "shell",
-      "command": "task init",
+      "command": "mise run init",
       "problemMatcher": "$msCompile",
       "presentation": {
         "echo": false,
@@ -37,7 +37,7 @@
     {
       "label": "list",
       "type": "shell",
-      "command": "task list",
+      "command": "mise tasks ls",
       "problemMatcher": "$msCompile",
       "presentation": {
         "echo": false,
@@ -48,7 +48,7 @@
     {
       "label": "serve",
       "type": "shell",
-      "command": "task serve",
+      "command": "mise run serve",
       "problemMatcher": "$msCompile",
       "presentation": {
         "echo": false,
@@ -59,7 +59,7 @@
     {
       "label": "preview",
       "type": "shell",
-      "command": "task preview",
+      "command": "mise run preview",
       "problemMatcher": "$msCompile",
       "presentation": {
         "echo": false,
@@ -70,7 +70,7 @@
     {
       "label": "vars",
       "type": "shell",
-      "command": "task vars",
+      "command": "mise run vars",
       "problemMatcher": "$msCompile",
       "presentation": {
         "echo": false,

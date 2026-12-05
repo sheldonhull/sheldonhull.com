@@ -9,10 +9,8 @@ command = '''
 curl https://mise.run | sh
 export PATH="$HOME/.local/bin:$PATH"
 mise install -y
-export VOLTA_HOME="$HOME/.volta"
-export PATH="$VOLTA_HOME/bin:$PATH"
-mise exec -- task init
-mise exec -- task build
+mise run init
+mise run build
 '''
 publish = ".artifacts/public"
 
@@ -27,10 +25,8 @@ command = '''
 curl https://mise.run | sh
 export PATH="$HOME/.local/bin:$PATH"
 mise install -y
-export VOLTA_HOME="$HOME/.volta"
-export PATH="$VOLTA_HOME/bin:$PATH"
-mise exec -- task init
-mise exec -- task build
+mise run init
+mise run build
 '''
 publish = ".artifacts/public"
 
@@ -45,10 +41,8 @@ command = '''
 curl https://mise.run | sh
 export PATH="$HOME/.local/bin:$PATH"
 mise install -y
-export VOLTA_HOME="$HOME/.volta"
-export PATH="$VOLTA_HOME/bin:$PATH"
-mise exec -- task init
-mise exec -- task build
+mise run init
+mise run build
 '''
 
 [context.branch-deploy.environment]

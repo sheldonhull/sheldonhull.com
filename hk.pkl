@@ -1,10 +1,20 @@
-amends "package://github.com/jdx/hk/releases/download/v1.36.0/hk@1.36.0#/Config.pkl"
-import "package://github.com/jdx/hk/releases/download/v1.36.0/hk@1.36.0#/Builtins.pkl"
+amends "package://github.com/jdx/hk/releases/download/v2.15.0/hk@2.15.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.15.0/hk@2.15.0#/Builtins.pkl"
 // context7: /jdx/hk
 // proper install is: hk install --mise, to ensure it uses mise to manage all deps.
 
 // ── Shared excludes ─────────────────────────────────────────────────
-local vendored = List("node_modules/**", ".claude/skills/**")
+local vendored = List("node_modules/**", ".claude/skills/**", ".mise/locks/**")
+local configDir = (read?("env:HK_CONFIG_DIR") ?? "\(read?("env:HOME") ?? read?("env:USERPROFILE") ?? "")/.config/hk").replaceAll("\\", "/")
+local configs = "\(configDir)/configs"
+local function reads(args: List<String>): CommandSpec = new CommandSpec {
+    command = new Command { argv = args }
+    effect = "read"
+}
+local function writes(args: List<String>): CommandSpec = new CommandSpec {
+    command = new Command { argv = args }
+    effect = "write"
+}
 
 // ── Pre-commit linters ──────────────────────────────────────────────
 local linters = new Mapping<String, Step> {
@@ -18,19 +28,12 @@ local linters = new Mapping<String, Step> {
     ["mixed-line-ending"] = (Builtins.mixed_line_ending) {
         exclude = vendored
     }
-    ["check-byte-order-marker"] = (Builtins.check_byte_order_marker) {
+    ["check-byte-order-marker"] = (Builtins.byte_order_marker) {
         exclude = vendored
     }
     ["fix-smart-quotes"] = (Builtins.fix_smart_quotes) {
         exclude = vendored
     }
-    // ── Replace em-dash/en-dash with hyphens ─────────────────────
-    ["fix-dashes"] {
-        exclude = vendored + List("hk.pkl")
-        check = #"! rg '[\u2013\u2014]' {{files}}"#
-        fix = #"mise exec -- sd '[\x{2013}\x{2014}]' '-' {{files}}"#
-    }
-
     // ── Repo safety ──────────────────────────────────────────────
     ["check-added-large-files"] = Builtins.check_added_large_files
     ["check-case-conflict"] = Builtins.check_case_conflict
@@ -42,6 +45,8 @@ local linters = new Mapping<String, Step> {
     // ── Spelling ─────────────────────────────────────────────────
     ["typos"] = (Builtins.typos) {
         exclude = vendored
+        check = reads(List("typos", "--force-exclude", "{{files}}"))
+        fix = writes(List("typos", "--force-exclude", "--write-changes", "{{files}}"))
     }
 
     // ── Editorconfig ─────────────────────────────────────────────
@@ -49,25 +54,44 @@ local linters = new Mapping<String, Step> {
         exclude = vendored
     }
 
-    // ── Markdown (reads .markdownlint.yaml) ──────────────────────
     ["markdown-lint"] {
         glob = List("**/*.md")
-        exclude = List("node_modules/**", "CHANGELOG.md", ".claude/**", ".cursor/**")
-        check = "mise exec -- bunx markdownlint-cli2 {{files}}"
-        fix = "mise exec -- bunx markdownlint-cli2 --fix {{files}}"
+        exclude = vendored + List(".changes/**", ".memory/**", ".cursor/**", ".terraform/**", "stacks/**/.terraform/**", ".github/workflows/**")
+        check = reads(List("rumdl", "check", "--config", ".rumdl.toml", "{{files}}"))
+        fix = writes(List("rumdl", "check", "--fix", "--config", ".rumdl.toml", "{{files}}"))
+    }
+
+    ["vale-prose"] {
+        glob = List("**/*.md", "**/*.mdx", "**/.changes/unreleased/*.yaml")
+        exclude = vendored + List("**/CHANGELOG.md", "**/.changes/*.md", ".claude/skills/**/references/**")
+        check = reads(List("vale", "--config", "\(configs)/.vale.ini", "{{files}}"))
+    }
+
+    ["vale-code-comments"] {
+        glob = List("**/*.go", "**/*.py", "**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx", "**/*.cs", "**/*.ps1", "**/*.psm1", "**/*.rs", "**/*.rb", "**/*.java")
+        exclude = vendored
+        check = reads(List("vale", "--config", "\(configs)/.vale.ini", "{{files}}"))
     }
 
     // ── YAML ─────────────────────────────────────────────────────
     ["yamlfmt"] = (Builtins.yamlfmt) {
-        exclude = List(".github/**", "node_modules/**", ".markdownlint.yaml", ".yamllint.yaml", ".prettierrc")
+        exclude = vendored + List(".github/**", "templates/**", ".terraform/**", ".changes/unreleased/**", ".yamllint.yaml", ".prettierrc.yaml")
+        check = reads(List("yamlfmt", "-lint", "-conf", "\(configs)/.yamlfmt", "{{files}}"))
+        check_diff = null
+        fix = writes(List("yamlfmt", "-conf", "\(configs)/.yamlfmt", "{{files}}"))
     }
-    ["yamllint"] = (Builtins.yamllint) {
-        exclude = List(".github/**", "node_modules/**", ".markdownlint.yaml", ".yamllint.yaml")
+    ["ryl"] = (Builtins.ryl) {
+        exclude = vendored + List(".changes/unreleased/**")
+        check = reads(List("ryl", "check", "--strict", "-c", "\(configs)/.yamllint.yaml", "{{files}}"))
+        check_diff = null
+        check_after_diff = false
+        check_list_files = null
+        fix = null
     }
 
     // ── JS/TS/CSS formatting ─────────────────────────────────────
     ["prettier"] = (Builtins.prettier) {
-        exclude = vendored + List("**/*.yaml", "**/*.yml", ".markdownlint.yaml", ".yamllint.yaml", ".prettierrc")
+        exclude = vendored + List("**/*.md", "**/*.yaml", "**/*.yml", ".yamllint.yaml", ".prettierrc")
     }
     ["sort-package-json"] = (Builtins.sort_package_json) {
         exclude = vendored

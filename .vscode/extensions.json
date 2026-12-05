@@ -3,15 +3,8 @@
     // Extension identifier format: ${publisher}.${name}. Example: vscode.csharp
     // List of extensions which should be recommended for users of this workspace.
     "recommendations": [
-        "yzhang.markdown-all-in-one",
-        "darkriszty.markdown-table-prettify",
-        "davidanson.vscode-markdownlint",
+        "rvben.rumdl",
+        "unifiedjs.vscode-mdx",
         "astro-build.astro-vscode",
-        "esbenp.prettier-vscode",
-        "sibiraj-s.vscode-scss-formatter",
-        "tomasvergara.vscode-fontawesome-gallery",
-        "fabiospampinato.vscode-optimize-images",
-    ],
-    // List of extensions recommended by VS Code that should not be recommended for users of this workspace.
-    "unwantedRecommendations": []
+    ]
 }
