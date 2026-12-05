@@ -48,7 +48,7 @@ url_api = "https://api.github.com/repos/charmbracelet/glow/releases/assets/25945
 [[tools."aqua:crate-ci/typos"]]
 version = "1.49.0"
 backend = "aqua:crate-ci/typos"
-specifiers = ["1.49.0"]
+specifiers = ["latest"]
 
 [tools."aqua:crate-ci/typos"."platforms.linux-x64"]
 checksum = "sha256:48bd2d58e02ce713b8c0f1aa239e68ee4f7d8c551013135806e6aed3938d9e10"
@@ -300,7 +300,7 @@ provenance = "github-attestations"
 [[tools."aqua:trufflesecurity/trufflehog"]]
 version = "3.97.0"
 backend = "aqua:trufflesecurity/trufflehog"
-specifiers = ["3.97.0"]
+specifiers = ["latest"]
 
 [tools."aqua:trufflesecurity/trufflehog"."platforms.linux-x64"]
 checksum = "sha256:62224de2f9dd7cd418800feb953760a302ed2f82a7c547fe1146a4874fb179e4"
@@ -401,7 +401,7 @@ repository_ids = { repository = "1214542327" }
 [[tools.pkl]]
 version = "0.32.1"
 backend = "aqua:apple/pkl"
-specifiers = ["0.32.1"]
+specifiers = ["latest"]
 
 [tools.pkl."platforms.linux-x64"]
 checksum = "sha256:3180b62da95c0cad1d904e9bb6c5f4a8f9032413c21e53194bb91ff1ee5f3211"
@@ -444,7 +444,7 @@ provenance = "github-attestations"
 [[tools.uv]]
 version = "0.12.15"
 backend = "aqua:astral-sh/uv"
-specifiers = ["0.12.15"]
+specifiers = ["latest"]
 
 [tools.uv."platforms.linux-x64"]
 checksum = "sha256:f97935763c04be3e692460a7aaeaaab8fc3b78fcf8b389da820b38ae7423a638"
