@@ -29,7 +29,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@astro-community/astro-embed-youtube@npm:^0.5.9":
+"@astro-community/astro-embed-youtube@npm:0.5.9":
   version: 0.5.9
   resolution: "@astro-community/astro-embed-youtube@npm:0.5.9"
   dependencies:
@@ -83,7 +83,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@astrojs/mdx@npm:^4.3.12":
+"@astrojs/mdx@npm:4.3.12":
   version: 4.3.12
   resolution: "@astrojs/mdx@npm:4.3.12"
   dependencies:
@@ -727,7 +727,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@iconify-json/fa6-brands@npm:^1.2.6":
+"@iconify-json/fa6-brands@npm:1.2.6":
   version: 1.2.6
   resolution: "@iconify-json/fa6-brands@npm:1.2.6"
   dependencies:
@@ -736,7 +736,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@iconify-json/fa6-regular@npm:^1.2.4":
+"@iconify-json/fa6-regular@npm:1.2.4":
   version: 1.2.4
   resolution: "@iconify-json/fa6-regular@npm:1.2.4"
   dependencies:
@@ -745,7 +745,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@iconify-json/fa6-solid@npm:^1.2.4":
+"@iconify-json/fa6-solid@npm:1.2.4":
   version: 1.2.4
   resolution: "@iconify-json/fa6-solid@npm:1.2.4"
   dependencies:
@@ -1173,14 +1173,14 @@ __metadata:
   linkType: hard
 
 "@napi-rs/wasm-runtime@npm:^1.0.7":
-  version: 1.3.0
-  resolution: "@napi-rs/wasm-runtime@npm:1.3.0"
+  version: 1.3.1
+  resolution: "@napi-rs/wasm-runtime@npm:1.3.1"
   dependencies:
-    "@tybys/wasm-util": "npm:^0.10.3"
+    "@tybys/wasm-util": "npm:^0.11.0"
   peerDependencies:
-    "@emnapi/core": ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
-    "@emnapi/runtime": ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
-  checksum: 10c0/5b8472b42d289ef7a74e8092a6fb071ad593f10b19a1ee6072f8c4badb55d0ea471fcafab25a1bf645e6e6448c716ccb733e80527e560673299cb28ce514e69c
+    "@emnapi/core": ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6 || 2.0.0-rc.1
+    "@emnapi/runtime": ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6 || 2.0.0-rc.1
+  checksum: 10c0/a8f6f0a98e65f21ef8b500b4ef23a1e51328b548759119753687284223a11fc82c86f4c5bd8556c72eb34660f425cac87fd6d21b623e7b761bcdab8e4b19b701
   languageName: node
   linkType: hard
 
@@ -2296,7 +2296,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tailwindcss/vite@npm:^4.1.17":
+"@tailwindcss/vite@npm:4.1.17":
   version: 4.1.17
   resolution: "@tailwindcss/vite@npm:4.1.17"
   dependencies:
@@ -2316,12 +2316,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tybys/wasm-util@npm:^0.10.1, @tybys/wasm-util@npm:^0.10.3":
+"@tybys/wasm-util@npm:^0.10.1":
   version: 0.10.5
   resolution: "@tybys/wasm-util@npm:0.10.5"
   dependencies:
     tslib: "npm:^2.4.0"
   checksum: 10c0/3734c712e0ccc926f319b8965b93208def4e5faaf0124bb5ae540d9919ebfd28a7183d72792a5b002b01e05b0e8c71c78d9432732dbc7f3f2b1de0c407d85e9a
+  languageName: node
+  linkType: hard
+
+"@tybys/wasm-util@npm:^0.11.0":
+  version: 0.11.3
+  resolution: "@tybys/wasm-util@npm:0.11.3"
+  checksum: 10c0/a77bfa7ff37cf1473e985a7a5dbcbeb589eff26fa8fa2b51b171831b392016858ea8091e147d65f3e0c18f187a287648abbf1a1ad375fbc05c169c24f62ea9d7
   languageName: node
   linkType: hard
 
@@ -3178,7 +3185,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"astro-breadcrumbs@npm:^3.3.1":
+"astro-breadcrumbs@npm:3.3.1":
   version: 3.3.1
   resolution: "astro-breadcrumbs@npm:3.3.1"
   peerDependencies:
@@ -3187,7 +3194,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"astro-icon@npm:^1.1.5":
+"astro-icon@npm:1.1.5":
   version: 1.1.5
   resolution: "astro-icon@npm:1.1.5"
   dependencies:
@@ -3202,22 +3209,22 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "astro-site@workspace:."
   dependencies:
-    "@astro-community/astro-embed-youtube": "npm:^0.5.9"
-    "@astrojs/mdx": "npm:^4.3.12"
+    "@astro-community/astro-embed-youtube": "npm:0.5.9"
+    "@astrojs/mdx": "npm:4.3.12"
     "@astrojs/netlify": "npm:^6.6.2"
-    "@iconify-json/fa6-brands": "npm:^1.2.6"
-    "@iconify-json/fa6-regular": "npm:^1.2.4"
-    "@iconify-json/fa6-solid": "npm:^1.2.4"
-    "@tailwindcss/vite": "npm:^4.1.17"
+    "@iconify-json/fa6-brands": "npm:1.2.6"
+    "@iconify-json/fa6-regular": "npm:1.2.4"
+    "@iconify-json/fa6-solid": "npm:1.2.4"
+    "@tailwindcss/vite": "npm:4.1.17"
     astro: "npm:^5.16.0"
-    astro-breadcrumbs: "npm:^3.3.1"
-    astro-icon: "npm:^1.1.5"
+    astro-breadcrumbs: "npm:3.3.1"
+    astro-icon: "npm:1.1.5"
     mermaid: "npm:^11.12.1"
-    shadcn-ui: "npm:^0.9.5"
-    tailwindcss: "npm:^4.1.17"
-    typeit: "npm:^8.8.7"
-    unist-util-visit: "npm:^5.0.0"
-    vite: "npm:^6.4.6"
+    shadcn-ui: "npm:0.9.5"
+    tailwindcss: "npm:4.1.17"
+    typeit: "npm:8.8.7"
+    unist-util-visit: "npm:5.0.0"
+    vite: "npm:6.4.6"
   languageName: unknown
   linkType: soft
 
@@ -9292,7 +9299,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"shadcn-ui@npm:^0.9.5":
+"shadcn-ui@npm:0.9.5":
   version: 0.9.5
   resolution: "shadcn-ui@npm:0.9.5"
   dependencies:
@@ -9712,7 +9719,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tailwindcss@npm:4.1.17, tailwindcss@npm:^4.1.17":
+"tailwindcss@npm:4.1.17":
   version: 4.1.17
   resolution: "tailwindcss@npm:4.1.17"
   checksum: 10c0/1fecf618ba9895e068e5a6d842b978f56a815bc849a28338cebbcb07b13df763715c2f8848def938403c73d59f08ffff33a4b83a977a9e38fa56adc60d1d56c8
@@ -9765,9 +9772,9 @@ __metadata:
   linkType: hard
 
 "tar@npm:^8.0.2":
-  version: 8.1.9
-  resolution: "tar@npm:8.1.9"
-  checksum: 10c0/93e9b51c1bf6ad6ab62b230a5684b173b018f5f89f17d2bc9859871145b0e1e2bc41a326be3e71777e91de490fe95507e70876cd18bfa983e622852312e193f3
+  version: 8.2.4
+  resolution: "tar@npm:8.2.4"
+  checksum: 10c0/4b5a94435b661e0f84e56712d53c89bd8d15d6c51f39d92095a41a8a67c6f59c95402ecce1c9089b6976b749fd5216b2d633c43b46770a39c423e6e8a37840da
   languageName: node
   linkType: hard
 
@@ -9932,7 +9939,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typeit@npm:^8.8.7":
+"typeit@npm:8.8.7":
   version: 8.8.7
   resolution: "typeit@npm:8.8.7"
   dependencies:
@@ -10150,7 +10157,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"unist-util-visit@npm:^5.0.0":
+"unist-util-visit@npm:5.0.0, unist-util-visit@npm:^5.0.0":
   version: 5.0.0
   resolution: "unist-util-visit@npm:5.0.0"
   dependencies:
@@ -10351,7 +10358,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vite@npm:^6.4.1, vite@npm:^6.4.6":
+"vite@npm:6.4.6, vite@npm:^6.4.1":
   version: 6.4.6
   resolution: "vite@npm:6.4.6"
   dependencies:
